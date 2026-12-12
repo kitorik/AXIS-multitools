@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "axis-multitools",
+	"version": "1.0.0",
+	"name": "AXIS multitools",
+	"description": "Клиентский мод для Minecraft 1.21.11: команда /port teleport <линия>.",
+	"authors": [
+		"kustudio"
+	],
+	"contact": {},
+	"license": "CC0-1.0",
+	"icon": "assets/axis-multitools/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.kitorik.axismulti.AXISMultitools"
+		],
+		"client": [
+			"com.kitorik.axismulti.client.AXISMultitoolsClient"
+		]
+	},
+	"mixins": [
+		"axis-multitools.mixins.json",
+		{
+			"config": "axis-multitools.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
