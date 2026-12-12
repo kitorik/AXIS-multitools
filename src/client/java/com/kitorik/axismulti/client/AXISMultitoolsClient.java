@@ -134,13 +134,9 @@ public class AXISMultitoolsClient implements ClientModInitializer {
 
 			int direction = 0;
 
-			while (next.consumeClick()) {
-				direction++;
-			}
+			while (next.consumeClick()) { if (currentDimension.identifier().getPath().endsWith("/world-dev")) { direction++; }}
 
-			while (past.consumeClick()) {
-				direction--;
-			}
+			while (past.consumeClick()) { if (currentDimension.identifier().getPath().endsWith("/world-dev")) { direction--; }}
 
 			if (direction == 0) {
 				return;
@@ -159,10 +155,8 @@ public class AXISMultitoolsClient implements ClientModInitializer {
 
 	public void AXISCodeMovement(int line, int block) {
 		Minecraft client = Minecraft.getInstance();
-		if (System.currentTimeMillis() - lastMovementTime < 500) {
-			client.player.displayClientMessage(Component.literal("§cПодождите перед повторным использованием"), false);
-			return;
-		}
+		if (System.currentTimeMillis() - lastMovementTime < 500) {client.player.displayClientMessage(Component.literal("§cПодождите перед повторным использованием"), false);return;}
+		if (currentDimension.identifier().getPath().equalsIgnoreCase("/world-dev")) { client.player.displayClientMessage(Component.literal("§cДля использования вы должна быть в мире кодинга"), false); return;}
 
 		lastMovementTime = System.currentTimeMillis();
 
